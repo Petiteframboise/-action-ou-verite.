@@ -1,0 +1,9 @@
+{
+  "name": "Action ou Vérité – Jeu à deux",
+  "short_name": "Action ou Vérité",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#260b19",
+  "theme_color": "#4a1028",
+  "description": "Jeu de couple avec trois niveaux, actions et vérités."
+}

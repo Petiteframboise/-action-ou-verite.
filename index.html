@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a1028">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Action ou Vérité">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Action ou Vérité</title>
+<style>
+:root{color-scheme:dark;--wine:#4a1028;--wine2:#741c40;--pink:#e7a9b9;--cream:#fff0f2;--muted:#c9aeb7}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#70203e 0,#260b19 58%,#160711 100%);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:18px}
+header{text-align:center;padding:12px 0 2px} .spark{font-size:28px;color:var(--pink)} h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.02em;font-size:clamp(34px,9vw,46px);margin:7px 0 5px} .sub{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.panel{background:#ffffff0d;border:1px solid #e7a9b944;border-radius:22px;padding:18px;box-shadow:0 15px 45px #0003}
+.section{font-size:13px;color:var(--pink);text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px}
+.levels,.types{display:grid;gap:9px}.levels{grid-template-columns:repeat(3,1fr)}.types{grid-template-columns:1fr 1fr}
+button{font:inherit;cursor:pointer;border:1px solid #d88da444;color:var(--cream);background:#ffffff0b;border-radius:15px;padding:13px 10px;transition:.15s}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button.selected{background:linear-gradient(135deg,#a53b60,#64203c);border-color:#f0b5c5;box-shadow:0 5px 18px #0003}
+button:active{transform:scale(.98)}
+.draw{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 20px;background:linear-gradient(150deg,#ffffff12,#ffffff06);border:1px solid #e7a9b955;border-radius:24px}
+.pill{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd2dc;border:1px solid #e7a9b977;border-radius:99px;padding:7px 12px}
+#prompt{font-family:Georgia,serif;font-size:clamp(22px,6vw,29px);line-height:1.35;margin:20px 0 12px}
+#hint{font-size:13px;color:var(--muted)}
+.primary{background:linear-gradient(135deg,#d47b98,#8d294e);border:0;color:white;font-weight:700;font-size:17px;padding:17px;border-radius:17px;box-shadow:0 9px 24px #0004}
+.secondary{border-color:#e7a9b966;color:#f5cfda}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;color:#b997a3;font-size:12px;line-height:1.5;padding:0 8px}
+#count{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<header><div class="spark">✦ ♡ ✦</div><h1>Action ou Vérité</h1><div class="sub">Un jeu à deux · sans tabou, avec complicité</div></header>
+<section class="panel">
+<p class="section">Choisissez votre niveau</p>
+<div class="levels">
+<button class="level selected" data-level="1">💕<br>Niveau 1<br><small>Séduction</small></button>
+<button class="level" data-level="2">😏<br>Niveau 2<br><small>Tentation</small></button>
+<button class="level" data-level="3">🔥<br>Niveau 3<br><small>Fantasmes</small></button>
+</div>
+</section>
+<section class="panel">
+<p class="section">Choisissez votre défi</p>
+<div class="types">
+<button class="type selected" data-type="Action">🎯 Action</button>
+<button class="type" data-type="Vérité">💬 Vérité</button>
+</div>
+</section>
+<section class="draw" aria-live="polite">
+<div class="pill" id="tag">Niveau 1 · Action</div>
+<div id="prompt">À vous de jouer…</div>
+<div id="hint">Piochez votre premier défi</div>
+</section>
+<button class="primary" id="draw">✧ Piocher au hasard ✧</button>
+<div class="row">
+<button class="secondary" id="skip">Passer ce défi</button>
+<button class="secondary" id="reset">↻ Nouvelle partie</button>
+</div>
+<footer><span id="count">0 défi pioché</span><br>Un défi peut toujours être passé. Le but : s'amuser à deux, à votre rythme.</footer>
+</main>
+<script>
+const cards = [{"level": 1, "type": "Vérité", "prompt": "Quelle a été ta première pensée en me voyant ?"}, {"level": 1, "type": "Vérité", "prompt": "Quelle partie de mon corps préfères-tu ?"}, {"level": 1, "type": "Vérité", "prompt": "À quel moment as-tu le plus envie de moi ?"}, {"level": 1, "type": "Vérité", "prompt": "Quel vêtement me trouves-tu particulièrement sexy ?"}, {"level": 1, "type": "Vérité", "prompt": "Quel baiser entre nous t'a le plus marqué ?"}, {"level": 1, "type": "Vérité", "prompt": "As-tu déjà imaginé m'embrasser dans un endroit inattendu ?"}, {"level": 1, "type": "Vérité", "prompt": "Quelle chose que je fais sans m'en rendre compte t'excite ?"}, {"level": 1, "type": "Vérité", "prompt": "Quand m'as-tu trouvé particulièrement séduisant(e) ?"}, {"level": 1, "type": "Vérité", "prompt": "Quel détail physique chez moi te fait craquer ?"}, {"level": 1, "type": "Vérité", "prompt": "Préfères-tu les moments tendres ou passionnés ?"}, {"level": 1, "type": "Vérité", "prompt": "Quel souvenir romantique aimerais-tu revivre ?"}, {"level": 1, "type": "Vérité", "prompt": "Quelle tenue aimerais-tu me voir porter pour une soirée rien qu'à nous ?"}, {"level": 1, "type": "Action", "prompt": "Embrasse-moi pendant 30 secondes sans parler."}, {"level": 1, "type": "Action", "prompt": "Chuchote-moi quelque chose de coquin à l'oreille."}, {"level": 1, "type": "Action", "prompt": "Fais-moi un compliment particulièrement osé."}, {"level": 1, "type": "Action", "prompt": "Regarde-moi dans les yeux pendant une minute sans rire."}, {"level": 1, "type": "Action", "prompt": "Choisis une chanson et invite-moi à danser un slow sensuel."}, {"level": 1, "type": "Action", "prompt": "Dépose trois baisers à des endroits différents de mon corps."}, {"level": 1, "type": "Action", "prompt": "Fais-moi un massage de deux minutes."}, {"level": 1, "type": "Action", "prompt": "Embrasse-moi comme si c'était notre premier rendez-vous."}, {"level": 1, "type": "Action", "prompt": "Laisse-moi choisir un endroit où t'embrasser."}, {"level": 1, "type": "Action", "prompt": "Fais-moi un bisou dans le cou pendant 20 secondes."}, {"level": 1, "type": "Action", "prompt": "Prends-moi dans tes bras et murmure-moi un compliment."}, {"level": 1, "type": "Action", "prompt": "Fais-moi deviner une envie sans utiliser de mots."}, {"level": 2, "type": "Vérité", "prompt": "Quel est ton fantasme que tu n'as jamais osé me révéler ?"}, {"level": 2, "type": "Vérité", "prompt": "Préfères-tu prendre les initiatives ou te laisser guider ?"}, {"level": 2, "type": "Vérité", "prompt": "Quelle situation inattendue pourrait te donner envie de moi ?"}, {"level": 2, "type": "Vérité", "prompt": "Y a-t-il quelque chose que tu aimerais que je fasse plus souvent ?"}, {"level": 2, "type": "Vérité", "prompt": "Quel est l'endroit le plus insolite où tu aimerais m'embrasser ?"}, {"level": 2, "type": "Vérité", "prompt": "Quelle expérience aimerais-tu essayer avec moi ?"}, {"level": 2, "type": "Vérité", "prompt": "Qu'est-ce qui te fait perdre le plus facilement le contrôle ?"}, {"level": 2, "type": "Vérité", "prompt": "Préfères-tu les préliminaires longs ou les moments spontanés ?"}, {"level": 2, "type": "Vérité", "prompt": "Quelle caresse aimerais-tu que je prenne davantage le temps de faire ?"}, {"level": 2, "type": "Vérité", "prompt": "As-tu une envie que tu gardes secrète par timidité ?"}, {"level": 2, "type": "Vérité", "prompt": "Quel souvenir intime de nous aimerais-tu revivre ?"}, {"level": 2, "type": "Vérité", "prompt": "Quelle instruction aimerais-tu me donner pour notre prochaine soirée ?"}, {"level": 2, "type": "Vérité", "prompt": "Quel scénario de séduction aimerais-tu vivre ?"}, {"level": 2, "type": "Vérité", "prompt": "As-tu déjà eu envie de moi à un moment où il ne fallait vraiment pas ?"}, {"level": 2, "type": "Vérité", "prompt": "Qu'aimerais-tu que je fasse davantage pendant nos moments intimes ?"}, {"level": 2, "type": "Vérité", "prompt": "Quel genre de surprise coquine aimerais-tu recevoir ?"}, {"level": 2, "type": "Action", "prompt": "Embrasse-moi comme tu en as le plus envie."}, {"level": 2, "type": "Action", "prompt": "Décris-moi une soirée idéale qui se terminerait très intimement."}, {"level": 2, "type": "Action", "prompt": "Retire un accessoire ou un vêtement de ton choix."}, {"level": 2, "type": "Action", "prompt": "Embrasse-moi dans le cou pendant 20 secondes."}, {"level": 2, "type": "Action", "prompt": "Prends ma main et guide-la vers l'endroit où tu aimerais être caressé(e)."}, {"level": 2, "type": "Action", "prompt": "Fais-moi un massage sensuel pendant trois minutes."}, {"level": 2, "type": "Action", "prompt": "Murmure-moi une envie très précise."}, {"level": 2, "type": "Action", "prompt": "Laisse-moi choisir où déposer cinq baisers."}, {"level": 2, "type": "Action", "prompt": "Fais un mini-strip-tease improvisé."}, {"level": 2, "type": "Action", "prompt": "Embrasse-moi sans utiliser tes mains."}, {"level": 2, "type": "Action", "prompt": "Fais-moi découvrir ta caresse préférée."}, {"level": 2, "type": "Action", "prompt": "Ferme les yeux et laisse-moi te couvrir de baisers."}, {"level": 2, "type": "Action", "prompt": "Choisis une chanson et danse pour moi de manière sensuelle."}, {"level": 2, "type": "Action", "prompt": "Décris-moi ce que tu aimerais que je porte pour notre prochaine soirée."}, {"level": 2, "type": "Action", "prompt": "Fais-moi un massage en me demandant quelles zones je préfère."}, {"level": 2, "type": "Action", "prompt": "Donne-moi une instruction coquine à suivre."}, {"level": 3, "type": "Vérité", "prompt": "Quelle est la chose la plus osée que tu aimerais tenter avec moi ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle partie de mon corps aimerais-tu explorer davantage ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle est ta plus grande faiblesse lorsque je te séduis ?"}, {"level": 3, "type": "Vérité", "prompt": "Quel fantasme aimerais-tu concrétiser un jour ?"}, {"level": 3, "type": "Vérité", "prompt": "Aimerais-tu que je prenne davantage le contrôle ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle initiative de ma part te surprendrait agréablement ?"}, {"level": 3, "type": "Vérité", "prompt": "Quel est ton endroit préféré pour recevoir des caresses ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle est la chose la plus coquine que tu aies imaginée à mon sujet ?"}, {"level": 3, "type": "Vérité", "prompt": "Préfères-tu être surpris(e) ou savoir à l'avance ce qui t'attend ?"}, {"level": 3, "type": "Vérité", "prompt": "Y a-t-il un jeu de rôle que tu aimerais essayer ?"}, {"level": 3, "type": "Vérité", "prompt": "Quel type de baiser te donne le plus envie de continuer ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle expérience sensuelle aimerais-tu découvrir avec moi ?"}, {"level": 3, "type": "Vérité", "prompt": "Qu'aimerais-tu que je te demande plus souvent ?"}, {"level": 3, "type": "Vérité", "prompt": "Quelle serait ta soirée intime parfaite, du début à la fin ?"}, {"level": 3, "type": "Action", "prompt": "Embrasse-moi pendant une minute sans t'arrêter."}, {"level": 3, "type": "Action", "prompt": "Fais-moi un massage sensuel pendant cinq minutes."}, {"level": 3, "type": "Action", "prompt": "Choisis une zone de mon corps et couvre-la de baisers."}, {"level": 3, "type": "Action", "prompt": "Chuchote-moi ce que tu aimerais me faire."}, {"level": 3, "type": "Action", "prompt": "Laisse-moi choisir un vêtement que tu enlèveras."}, {"level": 3, "type": "Action", "prompt": "Fais-moi une démonstration de ton pouvoir de séduction."}, {"level": 3, "type": "Action", "prompt": "Bande-moi les yeux et joue avec moi pendant 3 minutes."}, {"level": 3, "type": "Action", "prompt": "Essaie de m'exciter le plus possible en utilisant seulement une de tes mains (pas de baisers)."}, {"level": 3, "type": "Action", "prompt": "Montre-moi la scène du premier baiser que tu avais envie de me donner."}, {"level": 3, "type": "Action", "prompt": "Tu as 3 minutes pour essayer de me faire gémir."}, {"level": 3, "type": "Action", "prompt": "Joue avec ta langue sur moi où tu veux pendant 30 secondes."}, {"level": 3, "type": "Action", "prompt": "Choisis une envie que nous pourrions réaliser ensemble."}, {"level": 3, "type": "Action", "prompt": "Prends cinq minutes pour me séduire sans prononcer un mot."}, {"level": 3, "type": "Action", "prompt": "Choisis un jouet et jouons avec ce soir."}];
+let level=1, type="Action", used=new Set(), current=null;
+const promptEl=document.querySelector("#prompt"), hint=document.querySelector("#hint"), tag=document.querySelector("#tag");
+function available(){return cards.map((c,i)=>({...c,i})).filter(c=>c.level===level&&c.type===type&&!used.has(c.i))}
+function update(){tag.textContent=`Niveau ${level} · ${type}`;document.querySelector("#count").textContent=`${used.size} défi${used.size>1?"s":""} pioché${used.size>1?"s":""}`;}
+function draw(){const pool=available();if(!pool.length){promptEl.textContent="Tous les défis de cette pioche ont été tirés !";hint.textContent="Lancez une nouvelle partie pour recommencer.";current=null;return}
+const chosen=pool[Math.floor(Math.random()*pool.length)];current=chosen.i;used.add(current);promptEl.textContent=chosen.prompt;hint.textContent=`Défi ${used.size} · ${cards.filter(c=>c.level===level&&c.type===type).length} au total`;update();}
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{level=Number(b.dataset.level);used.clear();current=null;promptEl.textContent="À vous de jouer…";hint.textContent="Piochez votre premier défi";document.querySelectorAll(".level").forEach(x=>x.classList.toggle("selected",x===b));update()}));
+document.querySelectorAll(".type").forEach(b=>b.addEventListener("click",()=>{type=b.dataset.type;used.clear();current=null;promptEl.textContent="À vous de jouer…";hint.textContent="Piochez votre premier défi";document.querySelectorAll(".type").forEach(x=>x.classList.toggle("selected",x===b));update()}));
+document.querySelector("#draw").addEventListener("click",draw);
+document.querySelector("#skip").addEventListener("click",draw);
+document.querySelector("#reset").addEventListener("click",()=>{used.clear();current=null;promptEl.textContent="À vous de jouer…";hint.textContent="Piochez votre premier défi";update()});
+update();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

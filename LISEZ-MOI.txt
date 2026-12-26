@@ -1,0 +1,12 @@
+ACTION OU VÉRITÉ — mini application iPhone
+
+Contenu :
+- index.html : application
+- manifest.webmanifest et sw.js : installation PWA et fonctionnement hors ligne après le premier chargement
+
+Pour l'ajouter à l'écran d'accueil de l'iPhone :
+1. Hébergez le contenu de ce dossier sur une adresse HTTPS (par exemple un hébergement statique).
+2. Ouvrez l'adresse dans Safari.
+3. Touchez Partager > Sur l'écran d'accueil > Ajouter.
+
+Le fichier index.html seul peut aussi être ouvert comme page web, mais l'installation PWA et le mode hors ligne nécessitent un hébergement HTTPS.
