@@ -10,3 +10,5 @@ Pour l'ajouter à l'écran d'accueil de l'iPhone :
 3. Touchez Partager > Sur l'écran d'accueil > Ajouter.
 
 Le fichier index.html seul peut aussi être ouvert comme page web, mais l'installation PWA et le mode hors ligne nécessitent un hébergement HTTPS.
+
+Nouvelle fonctionnalité : le bouton « Gérer mes défis personnalisés » permet d'ajouter, modifier et supprimer des actions ou vérités par niveau. Les ajouts sont sauvegardés localement sur l'appareil.
